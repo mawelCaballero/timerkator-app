@@ -73,33 +73,26 @@ class _LoginScreenState extends State<LoginScreen> {
         backgroundColor: const Color(0xFF047584),
         foregroundColor: Colors.white,
       ),
-      body: Stack(
-        children: [
-          // Imagen de fondo
-          Container(
-            padding: const EdgeInsets.only(top: 20, left: 16, right: 16),
-            decoration: const BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage('assets/images/timerkator.png'),
-                fit: BoxFit.contain,
-                alignment: Alignment.topCenter,
-              ),
-            ),
-          ),
-          // Overlay semi-transparente para mejorar legibilidad
-          Container(
-            color: Colors.black.withOpacity(0.3),
-          ),
-          // Contenido del login
-          Padding(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
             padding: const EdgeInsets.all(16.0),
             child: Form(
               key: _formKey,
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-
-              const SizedBox(height: 40),
+                  const SizedBox(height: 40),
+                  // Logo centrado
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 40.0),
+                    child: Image.asset(
+                      'assets/images/timerkator.png',
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                  const SizedBox(height: 40),
               TextFormField(
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
@@ -175,7 +168,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
           ),
-        ],
+        ),
       ),
     );
   }
